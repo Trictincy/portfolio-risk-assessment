@@ -35,8 +35,18 @@ agent_created: true
 ## 前置依赖
 
 数据层复用 `ibkr-portfolio-insight` 技能（它负责账单解析、行情拉取、TWR 口径校验）。
-`scripts/run.py` 会自动在 `~/.workbuddy/skills/`、插件缓存目录中定位该技能；
-找不到时用环境变量 `IBKR_PORTFOLIO_SKILL_DIR` 指定，或让用户先安装它。
+`scripts/run.py` 会依次查找：`$IBKR_PORTFOLIO_SKILL_DIR` → **与本技能并排的兄弟目录** →
+`$WORKBUDDY_SKILLS_DIR` → `~/.workbuddy/skills/` → 插件缓存目录。
+找不到时给出明确指引，不要假装能跑。
+
+缺依赖时一键装齐（本技能 + 上游）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Trictincy/portfolio-risk-assessment/main/install.sh | bash
+```
+
+仓库地址：本技能 <https://github.com/Trictincy/portfolio-risk-assessment>，
+上游 <https://github.com/Trictincy/portfolio_insight>。
 
 ## 输入
 
