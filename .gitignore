@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 运行产物（数据与看板不入库）
+data/
+validation.txt
+*.html
+chk*.png
+out/
+
+# 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
