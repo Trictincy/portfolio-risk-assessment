@@ -28,12 +28,30 @@ UPSTREAM_SKILL = "ibkr-portfolio-insight"
 
 
 def find_upstream():
-    """定位上游 IBKR 账单流水线技能目录。"""
+    """定位上游 IBKR 账单流水线技能目录。
+
+    查找顺序（越靠前优先级越高）：
+      1) 环境变量 IBKR_PORTFOLIO_SKILL_DIR 显式指定
+      2) 与本技能并排的兄弟目录（install.sh 就是把两个技能装在同一层）
+      3) 环境变量 WORKBUDDY_SKILLS_DIR 指定的技能根目录
+      4) 默认用户级技能目录 ~/.workbuddy/skills
+      5) 插件缓存与应用内置目录
+    """
     cands = []
     env = os.environ.get("IBKR_PORTFOLIO_SKILL_DIR")
     if env:
         cands.append(env)
+
+    # 兄弟目录：本文件在 <skill>/scripts/run.py，故 <skill> 的父目录即技能根
+    skills_root = os.path.dirname(os.path.dirname(HERE))
+    cands.append(os.path.join(skills_root, UPSTREAM_SKILL))
+
+    wb_root = os.environ.get("WORKBUDDY_SKILLS_DIR")
+    if wb_root:
+        cands.append(os.path.join(wb_root, UPSTREAM_SKILL))
+
     cands.append(os.path.expanduser(f"~/.workbuddy/skills/{UPSTREAM_SKILL}"))
+    cands.append(os.path.expanduser(f"~/.workbuddy/skills/*/{UPSTREAM_SKILL}"))
     cands.append(os.path.expanduser(f"~/.workbuddy/plugins/cache/*/{UPSTREAM_SKILL}"))
     cands.append(f"/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/resources/plugins/*/skills/{UPSTREAM_SKILL}")
     for c in cands:
